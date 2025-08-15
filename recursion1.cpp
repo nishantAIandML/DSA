@@ -511,7 +511,7 @@ public:
         }
         return ans;
     }*/
-    public:
+    /*public:
     long long int countSubarrWithEqualZeroAndOne(int arr[], int n) {
         unordered_map<int,int>mp;
         long long int cnt=0;
@@ -528,12 +528,56 @@ public:
             mp[pre_sum]++;
         }
         return cnt;
+    }*/
+    int recur(int n,int m,vector<vector<int>>&mat,vector<vector<int>>&dp){
+        if(n==0||m==0){
+            return dp[n][m]=0;
+        }
+        if(dp[n][m]!=-1){
+            return dp[n][m];
+        }
+        int ans=INT_MIN;
+        for(int i=n;i>0;i--){
+            int ans1=INT_MIN;
+            int ans2=INT_MIN;
+            int ans3=INT_MIN;
+            if(m>1){
+                ans1=mat[i-1][m-1]+recur(i,m-1,mat,dp);
+            }
+            if(i>1){
+                ans2=mat[i-1][m-1]+recur(i-1,m-1,mat,dp);
+            }
+            if(i<mat.size()){
+                ans3=mat[i-1][m-1]+recur(i+1,m-1,mat,dp);
+            }
+            ans=max(ans,max({ans1,ans2,ans3}));
+        }
+        return dp[n][m]=ans;
+    }
+  public:
+    int maxGold(vector<vector<int>>& mat) {
+        int n=mat.size();
+        int m=mat[0].size();
+        vector<vector<int>>dp(n+1,vector<int>(m+1,-1));
+        int ans=INT_MIN;
+        for(int i=n;i>=1;i--){
+            ans=max(ans,recur(i,m,mat,dp));
+        }
+        for(int i=0;i<=n;i++){
+            for(int j=0;j<=m;j++){
+                cout<<dp[i][j]<<" ";
+            }
+            cout<<endl;
+        }
+        return ans;
     }
 };
 int main(){
     Solution s;
-    int vec[]={0,1,1,0,0};
-    cout<<s.countSubarrWithEqualZeroAndOne(vec,5);
+    vector<vector<int>>mat={{1, 3, 1, 5}, {2, 2, 4, 1}, {5, 0, 2, 3}, {0, 6, 1, 2}};
+    cout<<s.maxGold(mat);
+    // int vec[]={0,1,1,0,0};
+    // cout<<s.countSubarrWithEqualZeroAndOne(vec,5);
     // cout<<s.noOfWays(6,2,2);
     // string s1="heap";
     // string s2="pea";
