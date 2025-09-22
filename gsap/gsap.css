@@ -1,0 +1,22 @@
+*{
+    box-sizing: border-box;
+}
+#page1{
+    width: 50%;
+    height: 50%;
+    background-color: red;
+    text-align: center;
+}
+#page2{
+    width: 50%;
+    height: 50%;
+    background-color:red;
+    text-align: center;
+    
+}
+#page3{
+    width: 50%;
+    height: 50%;
+    background-color: red;
+    text-align: center;
+}
